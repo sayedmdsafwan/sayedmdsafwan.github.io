@@ -1,8 +1,30 @@
+/**
+ * Safwan Apps Hub — Client Controller
+ * Live URL: https://sayedmdsafwan.github.io/
+ *
+ * Responsibilities:
+ * 1. Maintain the canonical catalog (`APPS`) of all Safwan Apps utilities.
+ * 2. Detect the visitor's platform (Android / iOS / Desktop) with manual override tabs:
+ *    - Hides Android APK download buttons on iOS/iPadOS and shows the 2-step Safari PWA banner.
+ * 3. Persist light/dark theme preference (`localStorage: safwan_apps_theme`) with system fallback.
+ * 4. Dynamically fetch latest GitHub Release tags and signed `.apk` download URLs
+ *    (cached 30 min in `sessionStorage`) while falling back seamlessly to static metadata.
+ *
+ * Maintenance invariant:
+ * Whenever any app publishes a new release or a new project is added, update `APPS`
+ * (`fallbackVersion`, `fallbackApkUrl`, metadata, and `./icons/<id>.png`) AND `README.md`.
+ * See `AGENTS.md` for the complete onboarding & verification checklist.
+ */
 (function () {
   "use strict";
 
   const OWNER = "sayedmdsafwan";
 
+  /**
+   * Canonical app registry rendered into `#appsGrid`.
+   * Keep `fallbackVersion` and `fallbackApkUrl` synced with each repo's latest GitHub Release
+   * so the page stays accurate even if the unauthenticated GitHub API rate limit is hit.
+   */
   const APPS = [
     {
       id: "hifzquran",
@@ -81,15 +103,19 @@
     }
   ];
 
-  // Theme management
+  // ---------------------------------------------------------------------------
+  // Theme Management (Light / Dark with OS preference fallback)
+  // ---------------------------------------------------------------------------
   const themeMeta = document.getElementById("themeColorMeta");
   const themeToggle = document.getElementById("themeToggle");
   const systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
 
+  /** Returns explicit user override ("light" | "dark") or null if following OS theme. */
   function getSavedTheme() {
     try { return localStorage.getItem("safwan_apps_theme"); } catch (e) { return null; }
   }
 
+  /** Applies resolved theme to `<html data-theme>` and updates browser chrome `<meta name="theme-color">`. */
   function applyTheme(theme) {
     const resolved = theme || (systemDark && systemDark.matches ? "dark" : "light");
     document.documentElement.setAttribute("data-theme", resolved);
@@ -98,6 +124,7 @@
 
   applyTheme(getSavedTheme());
 
+  // React to live OS dark-mode switches only when the user has not set a manual override.
   if (systemDark) {
     const onSysChange = () => { if (!getSavedTheme()) applyTheme(null); };
     if (systemDark.addEventListener) systemDark.addEventListener("change", onSysChange);
@@ -113,7 +140,14 @@
     });
   }
 
-  // Platform detection
+  // ---------------------------------------------------------------------------
+  // Platform Detection & Device-Aware Rendering
+  // ---------------------------------------------------------------------------
+
+  /**
+   * Detects visitor OS for tailored install guidance.
+   * Note: Modern iPadOS reports `navigator.platform === "MacIntel"` with `maxTouchPoints > 1`.
+   */
   function detectPlatform() {
     const ua = navigator.userAgent || "";
     const isIOS = (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) && !window.MSStream;
@@ -135,6 +169,7 @@
     return viewMode === "auto" ? detected : viewMode;
   }
 
+  /** HTML-escapes dynamic strings (release tags, URLs, descriptions) before template interpolation. */
   function esc(str) {
     return String(str)
       .replace(/&/g, "&amp;")
@@ -149,6 +184,10 @@
     gh: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.16-.02-2.1-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>'
   };
 
+  /**
+   * Re-renders platform status copy, iOS Safari install banner, active view tab, and app cards.
+   * Deliberately hides the APK download action on iOS so iPhone/iPad visitors only see valid options.
+   */
   function render() {
     const plat = activePlatform();
 
@@ -228,10 +267,13 @@
     });
   });
 
-  // Dynamically sync latest release versions & APK URLs from GitHub (cached 30 min)
+  // ---------------------------------------------------------------------------
+  // Live GitHub Releases Sync (30-min sessionStorage cache + static fallback)
+  // ---------------------------------------------------------------------------
   const CACHE_KEY = "safwan_apps_releases_v1";
   const CACHE_TTL = 30 * 60 * 1000;
 
+  /** Hydrates `liveReleases` from `sessionStorage` if a fresh (<30 min) snapshot exists. */
   function loadCachedReleases() {
     try {
       const raw = sessionStorage.getItem(CACHE_KEY);
@@ -245,6 +287,10 @@
     }
   }
 
+  /**
+   * Fetches `/releases/latest` for every registered repo in parallel and updates
+   * version badges + direct `.apk` asset links. Failures silently keep static fallbacks.
+   */
   function syncReleases() {
     if (loadCachedReleases()) {
       render();

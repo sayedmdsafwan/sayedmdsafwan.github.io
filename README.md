@@ -25,3 +25,10 @@ It automatically detects your device (Android, iPhone/iPad, or Desktop) so anyon
 | **Quran KPI** | Daily Quran reading KPI tracker & incentive calculator | [Open App](https://sayedmdsafwan.github.io/QuranKPI/) | [QuranKPI](https://github.com/sayedmdsafwan/QuranKPI) |
 | **Safwan Exp** | Calm offline expense ledger & monthly budget planner | [Open App](https://sayedmdsafwan.github.io/SafwanExp/) | [SafwanExp](https://github.com/sayedmdsafwan/SafwanExp) |
 | **Fuel Metrics** | Full-tank-to-full-tank mileage & fuel cost tracker | [Open App](https://sayedmdsafwan.github.io/Fuel-Metrics/) | [Fuel-Metrics](https://github.com/sayedmdsafwan/Fuel-Metrics) |
+
+## Architecture & Development
+
+- **Zero Build Step:** Pure HTML5 (`index.html`), CSS3 (`styles.css`), and Vanilla JS (`app.js`) served directly from GitHub Pages (`main` branch `/`).
+- **Live Release Sync:** Automatically fetches the latest GitHub Release tag and signed `.apk` asset for each app (30-minute `sessionStorage` cache) with static fallbacks in `app.js`.
+- **Platform-Aware UI:** Detects Android, iOS/iPadOS, and Desktop automatically, hiding Android APK downloads on iPhone/iPad and surfacing Safari's *Add to Home Screen* guide.
+- **Contributor & AI Agent Guide:** See [`AGENTS.md`](./AGENTS.md) for the app onboarding checklist, release sync protocol, and post-push live verification steps.
