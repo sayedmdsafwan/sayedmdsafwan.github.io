@@ -100,6 +100,21 @@
       tags: ["Full-Tank Math", "Fuelio CSV Sync", "0 Permissions"],
       androidPerk: "Zero-permission offline APK with native CSV export",
       iosNote: "Works offline with iPhone Share Sheet CSV export."
+    },
+    {
+      id: "clearscan",
+      name: "ClearScan",
+      repo: "ClearScan",
+      category: "Document Scanner · PDF",
+      icon: "./icons/clearscan.png",
+      pwaUrl: "https://sayedmdsafwan.github.io/ClearScan/",
+      repoUrl: "https://github.com/sayedmdsafwan/ClearScan",
+      fallbackVersion: "v1.0",
+      fallbackApkUrl: "https://github.com/sayedmdsafwan/ClearScan/releases/latest/download/ClearScan-release.apk",
+      desc: "Fast, 100% offline, watermark-free document scanner with pro 4-corner auto-crop, balanced Magic Color, and clean multi-page PDFs.",
+      tags: ["Auto 4-Corner", "Magic Color", "Zero Watermark"],
+      androidPerk: "Offline signed APK with camera & instant Downloads PDF export",
+      iosNote: "Auto-updating Safari PWA with native iPhone Share Sheet PDF export."
     }
   ];
 
