@@ -109,12 +109,12 @@
       icon: "./icons/clearscan.png",
       pwaUrl: "https://sayedmdsafwan.github.io/ClearScan/",
       repoUrl: "https://github.com/sayedmdsafwan/ClearScan",
-      fallbackVersion: "v1.0",
+      fallbackVersion: "v1.0.1",
       fallbackApkUrl: "https://github.com/sayedmdsafwan/ClearScan/releases/latest/download/ClearScan-release.apk",
-      desc: "Fast, 100% offline, watermark-free document scanner with pro 4-corner auto-crop, balanced Magic Color, and clean multi-page PDFs.",
-      tags: ["Auto 4-Corner", "Magic Color", "Zero Watermark"],
-      androidPerk: "Offline signed APK with camera & instant Downloads PDF export",
-      iosNote: "Auto-updating Safari PWA with native iPhone Share Sheet PDF export."
+      desc: "Fast, 100% offline, watermark-free document scanner with fold/crease flattening, Magic Pro color, persistent sessions, and clean PDF & JPG export.",
+      tags: ["Fold Dewarp", "Magic Pro", "PDF & JPG"],
+      androidPerk: "Offline signed APK saving PDFs to Downloads & JPGs to Pictures",
+      iosNote: "Auto-updating Safari PWA with IndexedDB session save & native Share Sheet."
     }
   ];
 
