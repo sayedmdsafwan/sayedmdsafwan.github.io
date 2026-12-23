@@ -25,7 +25,7 @@ It automatically detects your device (Android, iPhone/iPad, or Desktop) so anyon
 | **Quran KPI** | Daily Quran reading KPI tracker & incentive calculator | [Open App](https://sayedmdsafwan.github.io/QuranKPI/) | [QuranKPI](https://github.com/sayedmdsafwan/QuranKPI) |
 | **Safwan Exp** | Calm offline expense ledger & monthly budget planner | [Open App](https://sayedmdsafwan.github.io/SafwanExp/) | [SafwanExp](https://github.com/sayedmdsafwan/SafwanExp) |
 | **Fuel Metrics** | Full-tank-to-full-tank mileage & fuel cost tracker | [Open App](https://sayedmdsafwan.github.io/Fuel-Metrics/) | [Fuel-Metrics](https://github.com/sayedmdsafwan/Fuel-Metrics) |
-| **ClearScan** | Offline watermark-free document scanner with Magic Color & clean PDF | [Open App](https://sayedmdsafwan.github.io/ClearScan/) | [ClearScan](https://github.com/sayedmdsafwan/ClearScan) |
+| **ClearScan** | Offline watermark-free document scanner, live auto-crop, ID Card & EN+বাংলা OCR | [Open App](https://sayedmdsafwan.github.io/ClearScan/) | [ClearScan](https://github.com/sayedmdsafwan/ClearScan) |
 
 ## Architecture & Development
 
