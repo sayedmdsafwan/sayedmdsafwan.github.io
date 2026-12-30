@@ -79,10 +79,10 @@
       icon: "./icons/safwanexp.png",
       pwaUrl: "https://sayedmdsafwan.github.io/SafwanExp/",
       repoUrl: "https://github.com/sayedmdsafwan/SafwanExp",
-      fallbackVersion: "v1.5.2",
+      fallbackVersion: "v1.5.3",
       fallbackApkUrl: "https://github.com/sayedmdsafwan/SafwanExp/releases/latest/download/SafwanExp-release.apk",
-      desc: "Calm, private expense ledger and monthly budget planner with multi-tab accounts, drag-to-reorder, and local JSON backup.",
-      tags: ["Multi-Tab Ledgers", "Dark & Light", "0 Permissions"],
+      desc: "Calm, private expense ledger, weekly pocket money tracker, and monthly budget planner with multi-tab accounts and local JSON backup.",
+      tags: ["Pocket Money", "Multi-Tab Ledgers", "0 Permissions"],
       androidPerk: "Zero-permission offline APK with native SAF backup",
       iosNote: "Full offline ledger with iOS Files / iCloud JSON backup."
     },
